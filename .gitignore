@@ -31,7 +31,8 @@ storage/uploads/.pembersihan_terakhir
 # Log
 *.log
 
-# Dokumen & Laporan non-kode (Proposal, Milestone, kekurangan.md, Jobsheet, docx, dsb)
+# Dokumen & Laporan non-kode (Proposal, Milestone, Jobsheet, docx, diagram, media, presentasi)
+Dokumen_Project/
 /laporan/*
 !/laporan/*.php
 
