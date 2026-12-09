@@ -9,9 +9,14 @@ config/koneksi.php
 # Kecuali konfigurasi email: sengaja ikut di-commit agar langsung jalan di VPS.
 !config/mail.local.php
 
-# Upload & data runtime (folder & isinya hanya disimpan di server/Docker, jangan masuk GitHub)
-storage/uploads/
-storage/avatars/
+# Upload & data runtime (isi storage, bukan foldernya)
+# Bukti pembayaran hanya disimpan di VPS, jangan pernah masuk GitHub.
+storage/uploads/*
+storage/uploads/**
+!storage/uploads/.gitkeep
+storage/avatars/*
+storage/avatars/**
+!storage/avatars/.gitkeep
 
 # Penanda pembersihan otomatis harian
 storage/uploads/.pembersihan_terakhir
@@ -26,7 +31,8 @@ storage/uploads/.pembersihan_terakhir
 # Log
 *.log
 
-# Dokumen & Laporan non-kode (Proposal, Milestone, kekurangan.md, Jobsheet, docx, dsb)
+# Dokumen & Laporan non-kode (Proposal, Milestone, Jobsheet, docx, diagram, media, presentasi)
+Dokumen_Project/
 /laporan/*
 !/laporan/*.php
 
