@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Siklus status tagihan dan pembayaran</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1f2937; }
+  .sheet { width: 1200px; padding: 28px 30px 30px; }
+  h1 { font-size: 21px; color: #17365d; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: #6b7280; margin-bottom: 20px; }
+  .card { border: 1.5px solid #c7d6ea; border-radius: 12px; padding: 16px 20px 18px; background: #f7f9fc; margin-bottom: 16px; }
+  .card-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .tbl { font-family: Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; color: #17365d; background: #e3ebf6; border-radius: 6px; padding: 3px 9px; }
+  .note { font-size: 13.5px; color: #4b5563; }
+  svg text { font-family: Arial, Helvetica, sans-serif; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: #4b5563; margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 22px; height: 0; border-top: 2.5px solid #1f4e79; vertical-align: middle; margin-right: 6px; }
+  .legend span.r::before { border-top: 2.5px dashed #b42318; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Siklus status tagihan dan pembayaran</h1>
+  <p class="sub">Status berubah hanya lewat aksi pengguna yang berhak; perubahan saat verifikasi dijalankan dalam satu transaksi database</p>
+
+  <div class="card">
+    <div class="card-head"><span class="tbl">tagihan_anggota.status</span><span class="note">Status tagihan milik setiap anggota</span></div>
+    <svg width="100%" viewBox="0 0 1156 200">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker>
+        <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+      </defs>
+      <!-- states -->
+      <rect x="20" y="40" width="200" height="64" rx="12" fill="#eef0f3" stroke="#9ca3af" stroke-width="1.5"/>
+      <text x="120" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#374151">Belum bayar</text>
+      <text x="120" y="90" text-anchor="middle" font-size="12.5" fill="#6b7280">Belum_Bayar</text>
+
+      <rect x="430" y="40" width="200" height="64" rx="12" fill="#f5ecd9" stroke="#c9a15a" stroke-width="1.5"/>
+      <text x="530" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#8a6420">Menunggu</text>
+      <text x="530" y="90" text-anchor="middle" font-size="12.5" fill="#8a6420">bukti sedang diverifikasi</text>
+
+      <rect x="900" y="40" width="200" height="64" rx="12" fill="#e3f1ea" stroke="#2a7354" stroke-width="1.5"/>
+      <text x="1000" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#2a7354">Lunas</text>
+      <text x="1000" y="90" text-anchor="middle" font-size="12.5" fill="#2a7354">status akhir</text>
+
+      <rect x="430" y="140" width="200" height="54" rx="12" fill="#fde8e8" stroke="#b42318" stroke-width="1.5"/>
+      <text x="530" y="164" text-anchor="middle" font-size="17" font-weight="700" fill="#b42318">Ditolak</text>
+      <text x="530" y="184" text-anchor="middle" font-size="12.5" fill="#b42318">alasan tampil ke anggota</text>
+
+      <!-- transitions -->
+      <line x1="222" y1="72" x2="426" y2="72" stroke="#1f4e79" stroke-width="2.5" marker-end="url(#a)"/>
+      <text x="324" y="60" text-anchor="middle" font-size="13" fill="#1f2937">Anggota bayar</text>
+
+      <line x1="632" y1="72" x2="896" y2="72" stroke="#1f4e79" stroke-width="2.5" marker-end="url(#a)"/>
+      <text x="764" y="60" text-anchor="middle" font-size="13" fill="#1f2937">Bendahara setujui</text>
+
+      <path d="M600 106 L600 136" stroke="#b42318" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#r)"/>
+      <text x="612" y="126" font-size="13" fill="#b42318">Bendahara tolak</text>
+
+      <path d="M460 138 L460 108" stroke="#b42318" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#r)"/>
+      <text x="448" y="126" text-anchor="end" font-size="13" fill="#b42318">Anggota bayar ulang</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="tbl">pembayaran.status</span><span class="note">Status setiap pengajuan pembayaran (satu tagihan bisa punya beberapa pengajuan bila ditolak)</span></div>
+    <svg width="100%" viewBox="0 0 1156 150">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker>
+        <marker id="r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+      </defs>
+      <rect x="20" y="42" width="200" height="64" rx="12" fill="#f5ecd9" stroke="#c9a15a" stroke-width="1.5"/>
+      <text x="120" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#8a6420">Menunggu</text>
+      <text x="120" y="92" text-anchor="middle" font-size="12.5" fill="#8a6420">dibuat saat anggota bayar</text>
+
+      <rect x="560" y="6" width="220" height="64" rx="12" fill="#e3f1ea" stroke="#2a7354" stroke-width="1.5"/>
+      <text x="670" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#2a7354">Disetujui</text>
+      <text x="670" y="56" text-anchor="middle" font-size="12.5" fill="#2a7354">+ 1 transaksi Pemasukan</text>
+
+      <rect x="560" y="80" width="220" height="64" rx="12" fill="#fde8e8" stroke="#b42318" stroke-width="1.5"/>
+      <text x="670" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#b42318">Ditolak</text>
+      <text x="670" y="130" text-anchor="middle" font-size="12.5" fill="#b42318">catatan alasan wajib</text>
+
+      <path d="M222 66 C390 66 390 38 556 38" stroke="#1f4e79" stroke-width="2.5" fill="none" marker-end="url(#a2)"/>
+      <text x="390" y="34" text-anchor="middle" font-size="13" fill="#1f2937">Setujui</text>
+      <path d="M222 82 C390 82 390 112 556 112" stroke="#b42318" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#r2)"/>
+      <text x="390" y="124" text-anchor="middle" font-size="13" fill="#b42318">Tolak</text>
+
+      <rect x="830" y="24" width="306" height="100" rx="10" fill="#fff" stroke="#e5e7eb"/>
+      <text x="848" y="50" font-size="13" font-weight="700" fill="#17365d">Guard anti-dobel saat verifikasi</text>
+      <text x="848" y="73" font-size="12.5" fill="#4b5563">• hanya pembayaran berstatus Menunggu</text>
+      <text x="848" y="93" font-size="12.5" fill="#4b5563">• tagihan belum Lunas</text>
+      <text x="848" y="113" font-size="12.5" fill="#4b5563">• transaksi.id_pembayaran UNIQUE</text>
+    </svg>
+  </div>
+  <div class="legend"><span>alur normal</span><span class="r">alur penolakan</span></div>
+</div>
+</body>
+</html>

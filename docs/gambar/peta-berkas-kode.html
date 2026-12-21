@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peta Berkas Kode SIMKAS</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #fff; color: #1f2937; }
+  .sheet { width: 1000px; padding: 28px 32px 30px; }
+  h1 { font-size: 22px; color: #17365d; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: #6b7280; margin-bottom: 20px; }
+  .root { display: flex; align-items: center; gap: 10px; font-family: Menlo, Consolas, monospace;
+          font-size: 16px; font-weight: 700; color: #17365d; margin-bottom: 8px; }
+  .root .ico { width: 26px; height: 26px; border-radius: 6px; background: #17365d; color: #fff;
+               display: grid; place-items: center; font-size: 13px; font-family: Arial; }
+  .group { border-left: 2px solid #c7d6ea; margin-left: 12px; padding-left: 20px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+           color: #1f4e79; margin: 14px 0 6px; }
+  .label:first-child { margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 190px 1fr; align-items: start; gap: 14px;
+         padding: 7px 12px; border-radius: 6px; position: relative; }
+  .row:nth-child(odd of .row) { background: #f4f7fb; }
+  .row::before { content: ""; position: absolute; left: -20px; top: 17px; width: 16px; border-top: 2px solid #c7d6ea; }
+  .name { font-family: Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; color: #111827; }
+  .name.dir { color: #1f4e79; }
+  .desc { font-size: 13.5px; line-height: 1.45; color: #374151; }
+  .desc code { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #e8eef6;
+               color: #17365d; padding: 1px 5px; border-radius: 4px; margin: 1px 2px 1px 0; display: inline-block; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; color: #2a7354; background: #e3f1ea;
+         border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Peta berkas kode SIMKAS</h1>
+  <p class="sub">Struktur repositori <b>Kakiow/PBL</b>: satu folder per fitur, pustaka bersama di <b>includes/</b></p>
+  <div class="root"><span class="ico">P</span>PBL/</div>
+  <div class="group">
+    <div class="label">Halaman utama</div>
+    <div class="row"><span class="name">index.php</span><span class="desc">Dashboard: saldo, pemasukan, pengeluaran, tagihan saya</span></div>
+    <div class="row"><span class="name">landing.php</span><span class="desc">Landing page publik dengan demo tiga peran <span class="tag">tanpa DB</span></span></div>
+
+    <div class="label">Modul fitur</div>
+    <div class="row"><span class="name dir">auth/</span><span class="desc"><code>login</code><code>register</code><code>lupa_password</code><code>reset_password</code><code>logout</code></span></div>
+    <div class="row"><span class="name dir">grup/</span><span class="desc"><code>index</code><code>detail</code><code>edit</code><code>hapus</code><code>_daftar_grup</code><code>_form_grup</code></span></div>
+    <div class="row"><span class="name dir">anggota/</span><span class="desc"><code>index</code> daftar anggota dan ubah peran</span></div>
+    <div class="row"><span class="name dir">tagihan/</span><span class="desc"><code>index</code><code>tambah</code><code>edit</code><code>hapus</code><code>bayar</code><code>detail</code><code>_form</code></span></div>
+    <div class="row"><span class="name dir">pembayaran/</span><span class="desc"><code>index</code> antrean Verifikasi, <code>bukti</code> stream bukti pembayaran aman</span></div>
+    <div class="row"><span class="name dir">transaksi/</span><span class="desc"><code>index</code><code>tambah</code><code>edit</code><code>_form</code><code>_data</code></span></div>
+    <div class="row"><span class="name dir">laporan/</span><span class="desc"><code>index</code> laporan per periode, <code>export_xlsx</code> ekspor Excel native</span></div>
+    <div class="row"><span class="name dir">profil/</span><span class="desc"><code>index</code><code>edit</code><code>foto</code></span></div>
+
+    <div class="label">Inti dan konfigurasi</div>
+    <div class="row"><span class="name dir">includes/</span><span class="desc"><code>auth</code><code>sesi</code><code>helpers</code><code>tagihan</code><code>bukti</code><code>xlsx</code><code>batas_login</code><code>reset_password</code><code>sandi_field</code><code>header</code><code>sidebar</code><code>footer</code><code>auth_head</code><code>auth_foot</code><code>landing/*</code></span></div>
+    <div class="row"><span class="name dir">config/</span><span class="desc"><code>koneksi</code><code>mail</code><code>mail.local.example</code></span></div>
+    <div class="row"><span class="name dir">database/</span><span class="desc"><code>01_schema.sql</code> 10 tabel, 5 ENUM, 11 indeks</span></div>
+    <div class="row"><span class="name dir">cron/</span><span class="desc"><code>bersihkan_bukti</code> hapus bukti 5 hari setelah tenggat</span></div>
+
+    <div class="label">Aset dan penyimpanan</div>
+    <div class="row"><span class="name dir">assets/css/</span><span class="desc">24 berkas CSS modular per komponen</span></div>
+    <div class="row"><span class="name dir">assets/js/</span><span class="desc">16 berkas JavaScript vanilla per halaman</span></div>
+    <div class="row"><span class="name dir">storage/</span><span class="desc"><code>uploads/</code> bukti pembayaran, <code>avatars/</code> foto profil</span></div>
+  </div>
+</div>
+</body>
+</html>
