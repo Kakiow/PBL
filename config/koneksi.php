@@ -1,11 +1,15 @@
 <?php
 
+// Password tidak disimpan di repo: isi lewat env DB_PASS atau config/koneksi.local.php.
+$berkas_lokal = __DIR__ . '/koneksi.local.php';
+$lokal = is_file($berkas_lokal) ? require $berkas_lokal : [];
+
 $config = [
     'host'     => getenv('DB_HOST') ?: '127.0.0.1',
     'port'     => getenv('DB_PORT') ?: '5432',
     'database' => getenv('DB_NAME') ?: 'simkas',
     'username' => getenv('DB_USER') ?: 'simkas',
-    'password' => getenv('DB_PASS') ?: 'SimkasLokal2026!',
+    'password' => getenv('DB_PASS') ?: ($lokal['password'] ?? ''),
     'sslmode'  => getenv('DB_SSLMODE') ?: 'disable',
 ];
 
